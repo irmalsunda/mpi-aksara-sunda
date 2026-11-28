@@ -42,104 +42,42 @@
     transform: scale(.96);
 }
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.topbar{padding:13px 16px}.topmeta{display:none}.wrap{padding:17px 14px 40px}.hero{padding:23px 20px;border-radius:19px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:20px}.stat small{font-size:10px}.grid{gap:9px}.tile{padding:13px;min-height:130px}.section-head h2{font-size:18px}}
+
+/* Login jeung profil pamaké — disaruakeun jeung MPI Iklan */
+.login-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,rgba(18,52,42,.78),rgba(32,75,58,.68)),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover;backdrop-filter:blur(7px)}
+.login-overlay[hidden]{display:none!important}.login-card{width:min(100%,430px);background:#fffdf7;border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.28);color:#234538}.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.login-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#e4efe5;color:#285c45;font-size:27px}.login-brand strong{display:block;font-size:15px;letter-spacing:.08em}.login-brand small{display:block;color:#718477;margin-top:3px}.login-card h2{font-size:25px;margin:0 0 8px;color:#234538}.login-card>p{margin:0 0 22px;color:#66776d;line-height:1.55}.login-field{display:block;margin:15px 0 6px;font-weight:700;font-size:13px;color:#355847}.login-card input,.login-card select{width:100%;box-sizing:border-box;border:1px solid #d6e0d6;border-radius:12px;padding:13px 14px;background:#fff;font:inherit;color:#243e32;outline:none}.login-card input:focus,.login-card select:focus{border-color:#4d8968;box-shadow:0 0 0 3px rgba(77,137,104,.13)}.login-submit{width:100%;border:0;border-radius:12px;padding:14px 18px;margin-top:20px;background:#2f6b4e;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(47,107,78,.2)}.login-submit:hover{background:#24583f}.login-note{font-size:11px;color:#87958b;text-align:center;margin-top:15px}.user-tools{display:flex;align-items:center;gap:8px}.user-chip{font-size:12px;color:#315b45;background:#e8f1e8;border:1px solid #d5e4d6;border-radius:999px;padding:7px 11px;white-space:nowrap}.logout-btn{border:1px solid #d7e0d8;background:#fff;border-radius:999px;padding:7px 10px;color:#526b5a;font:inherit;font-size:12px;cursor:pointer}.login-error{display:none;color:#a33b32;font-size:12px;margin-top:8px}
+@media(max-width:650px){.login-card{padding:24px 20px;border-radius:20px}.user-chip{max-width:135px;overflow:hidden;text-overflow:ellipsis}.topinner{gap:8px}.user-tools{gap:5px}.logout-btn{padding:6px 8px}}
+
+
+
+.mpi-page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.mpi-page-nav button{min-width:125px}
+@media(max-width:420px){.mpi-page-nav button{min-width:0;flex:1;padding:10px 9px;font-size:13px}}
 </style>
 </head>
 
 <body>
 
-<div id="visitorGate" style="
-    position:fixed;
-    inset:0;
-    z-index:99999;
-    background:#f4f7f2;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    box-sizing:border-box;
-">
-    <form id="visitorForm" style="
-        width:100%;
-        max-width:420px;
-        background:white;
-        padding:28px;
-        border-radius:20px;
-        box-shadow:0 8px 30px rgba(0,0,0,.08);
-        box-sizing:border-box;
-    ">
-        <div style="text-align:center;margin-bottom:24px;">
-            <div style="font-size:42px;color:#39816f;">ᮃ</div>
-            <h2 style="color:#244b3c;margin:8px 0;">
-                Wilujeng Sumping!
-            </h2>
-            <p style="color:#66756c;font-size:14px;">
-                Hayu Diajar Aksara Sunda
-            </p>
-        </div>
-
-        <label for="visitorName">Ngaran lengkep</label>
-        <input
-            id="visitorName"
-            type="text"
-            placeholder="Tulis ngaran anjeun"
-            required
-            maxlength="80"
-            autocomplete="name"
-            style="
-                width:100%;
-                padding:13px;
-                margin:8px 0 18px;
-                border:1px solid #ccd8cf;
-                border-radius:10px;
-                box-sizing:border-box;
-                font-size:16px;
-            "
-        >
-
-        <label for="visitorClass">Kelas / Asal</label>
-        <input
-            id="visitorClass"
-            type="text"
-            placeholder="Conto: VII A, Guru, Umum"
-            required
-            maxlength="100"
-            style="
-                width:100%;
-                padding:13px;
-                margin:8px 0 20px;
-                border:1px solid #ccd8cf;
-                border-radius:10px;
-                box-sizing:border-box;
-                font-size:16px;
-            "
-        >
-
-        <button type="submit" style="
-            width:100%;
-            padding:14px;
-            border:0;
-            border-radius:10px;
-            background:#39816f;
-            color:white;
-            font-size:16px;
-            font-weight:700;
-            cursor:pointer;
-        ">
-            Asup ka MPI →
-        </button>
-
-        <p id="visitorMessage" style="
-            color:#b45309;
-            font-size:13px;
-            text-align:center;
-        "></p>
-    </form>
+<div class="login-overlay" id="loginOverlay">
+ <form class="login-card" id="mpiLoginForm" autocomplete="on">
+  <div class="login-brand"><div class="login-mark">ᮃ</div><div><strong>HAYU DIAJAR</strong><small>Aksara Sunda • Kelas VII</small></div></div>
+  <h2>Wilujeng Sumping!</h2>
+  <p>Saméméh ngamimitian diajar, mangga eusian heula idéntitas di handap.</p>
+  <label class="login-field" for="mpiNama">Ngaran</label>
+  <input id="mpiNama" name="nama" type="text" placeholder="Tulis ngaran" maxlength="80" required autocomplete="name">
+  <label class="login-field" for="mpiAsal">Asal</label>
+  <select id="mpiAsal" name="asal" required><option value="">Pilih asal</option><option value="Murid">Murid</option><option value="Guru">Guru</option><option value="Umum">Umum</option></select>
+  <div class="login-error" id="loginError">Mangga eusian ngaran jeung pilih asal heula.</div>
+  <button class="login-submit" type="submit">Mimitian Diajar</button>
+  <div class="login-note">Data idéntitas dipaké pikeun rekap pengunjung média diajar.</div>
+ </form>
 </div>
 
-<div class="app" style="display:none;">
+<div class="app">
 
 <header class="topbar">
  <div class="brand"><div class="logo">ᮃ</div><div><strong>HAYU DIAJAR</strong><small>AKSARA SUNDA</small></div></div>
+ <div class="user-tools" id="mpiUserTools" hidden><span class="user-chip" id="mpiUserChip"></span><button class="logout-btn" type="button" onclick="mpiLogout()">Kaluar</button></div>
  <div class="topmeta">MEDIA PEMBELAJARAN INTERAKTIF · KELAS VII</div>
 </header>
 <main class="wrap">
@@ -291,7 +229,7 @@
 
         <p class="hint">
             Kamajuan diajar disimpen sacara otomatis
-            dina panyungsi anu dipaké.
+            dina perangkat anu dipaké.
         </p>
     </div>
 
@@ -306,7 +244,7 @@
     </button>
 
     <div class="lesson-head">
-        <span class="eyebrow">PANGAJARAN 01</span>
+        <span class="eyebrow">KACA 01</span>
 
         <h2>Pangwanoh Aksara Sunda</h2>
 
@@ -530,7 +468,7 @@
     </button>
 
     <div class="lesson-head">
-        <span class="eyebrow">PANGAJARAN 02</span>
+        <span class="eyebrow">KACA 02</span>
 
         <h2>Aksara Swara</h2>
 
@@ -742,7 +680,7 @@
     <button class="back" onclick="openPage('home')">← Balik ka Beranda</button>
 
     <div class="lesson-head">
-        <span class="eyebrow">MATERI 03</span>
+        <span class="eyebrow">KACA 03</span>
         <h2>Aksara Ngalagena</h2>
         <p>Hayu wawuh kana aksara ngalagena jeung cara macana!</p>
     </div>
@@ -823,7 +761,7 @@
     <button class="back" onclick="openPage('home')">← Balik ka Beranda</button>
 
     <div class="lesson-head">
-        <span class="eyebrow">MATERI 04</span>
+        <span class="eyebrow">KACA 04</span>
         <h2>Aksara Rarangkén</h2>
         <p>Hayu wawuh kana rupa-rupa rarangkén jeung cara ngagunakeunana!</p>
     </div>
@@ -967,7 +905,7 @@
 <section id="angka" class="content">
     <button class="back" onclick="openPage('home')">← Balik ka Beranda</button>
     <div class="lesson-head">
-        <span class="eyebrow">PANGAJARAN 05</span>
+        <span class="eyebrow">KACA 05</span>
         <h2>Angka Sunda</h2>
         <p>Hayu mikawanoh lambang angka Sunda jeung aturan nuliskeunana.</p>
     </div>
@@ -1122,11 +1060,11 @@
 
 <section id="hasil" class="content">
  <button class="back" onclick="openPage('home')">← Beranda</button>
- <div class="lesson-head"><span class="eyebrow">RINGKESAN DIAJAR</span><h2>Hasil Diajar</h2><p>Catatan perkembangan belajarmu.</p></div>
- <div class="panel"><h3>Materi yang sudah dipelajari</h3><p id="completedList">Belum ada materi yang ditandai selesai.</p><div class="progress"><span id="resultBar"></span></div><p id="resultPercent" class="hint">Progres 0%</p></div>
- <div class="panel"><h3>Skor evaluasi terbaik</h3><div style="font-size:38px;font-weight:800;color:var(--green)" id="resultScore">—</div><p class="hint">Skor tersimpan secara lokal di perangkat ini.</p><button class="secondary" onclick="resetProgress()">Reset progres belajar</button></div>
+ <div class="lesson-head"><span class="eyebrow">RINGKESAN DIAJAR</span><h2>Hasil Diajar</h2><p>Catetan kamekaran diajar.</p></div>
+ <div class="panel"><h3>Materi nu geus dipelajari</h3><p id="completedList">Belum ada materi yang ditandai selesai.</p><div class="progress"><span id="resultBar"></span></div><p id="resultPercent" class="hint">Progres 0%</p></div>
+ <div class="panel"><h3>Skor evaluasi terbaik</h3><div style="font-size:38px;font-weight:800;color:var(--green)" id="resultScore">—</div><p class="hint">Skor kasimpen sacara lokal dina perangkat.</p><button class="secondary" onclick="resetProgress()">Reset progres belajar</button></div>
 </section>
-<footer class="footer">MPI AKSUN · IRMAL SUNDA · KELAS VII</footer>
+<footer class="footer">MPI AKSUN · IRMAL SUNDA · KELAS VII SMP</footer>
 </main>
 </div>
 <script>
@@ -1147,26 +1085,79 @@ if (Number(state.best) > 100) {
     localStorage.setItem('mpiAksaraSunda', JSON.stringify(state));
 }
 function save(){localStorage.setItem('mpiAksaraSunda',JSON.stringify(state));updateStats()}
-function markDone(id){if(!state.done.includes(id))state.done.push(id);save();alert('Hatur nuhun! Matéri berhasil ditandaan réngsé.')}
+function markDone(id){if(!state.done.includes(id))state.done.push(id);save();}
 function openPage(id) {
+    const target = document.getElementById(id);
+    if (!target || !target.classList.contains('content')) return;
+
     document.querySelectorAll('.content').forEach(x =>
         x.classList.remove('active')
     );
 
-    $(id).classList.add('active');
+    target.classList.add('active');
+
+    // Simpen kaca anu keur dibuka sangkan teu balik ka beranda waktu refresh.
+    try {
+        history.replaceState(null, '', '#' + id);
+    } catch (e) {}
 
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
     });
 
-    if (id === 'hasil') {
-        renderResults();
-    }
+    if (id === 'hasil') renderResults();
+    if (id === 'evaluasi') startGame();
 
-    if (id === 'evaluasi') {
-        startGame();
+    updatePageNavigation(id);
+}
+
+const mpiPageOrder = ['materi','swara','ngalagena','rarangken','angka','latihan','evaluasi','hasil'];
+
+function updatePageNavigation(currentId) {
+    const index = mpiPageOrder.indexOf(currentId);
+    document.querySelectorAll('.mpi-page-nav').forEach(nav => {
+        const back = nav.querySelector('[data-nav="back"]');
+        const next = nav.querySelector('[data-nav="next"]');
+        const previousId = index > 0 ? mpiPageOrder[index - 1] : 'home';
+        const nextId = index < mpiPageOrder.length - 1 ? mpiPageOrder[index + 1] : 'home';
+        if (back) back.onclick = () => openPage(previousId);
+        if (next) {
+            next.onclick = () => openPage(nextId);
+            next.textContent = index === mpiPageOrder.length - 1
+                ? 'Balik ka Beranda ←'
+                : 'Saterusna →';
+        }
+    });
+
+    // Tombol balik di bagian luhur ogé nuturkeun runtuyan kaca.
+    const section = document.getElementById(currentId);
+    if (section) {
+        const topBack = section.querySelector(':scope > .back');
+        if (topBack) {
+            const previousId = index > 0 ? mpiPageOrder[index - 1] : 'home';
+            topBack.onclick = () => openPage(previousId);
+            topBack.textContent = index > 0 ? '← Kaca Saméméhna' : '← Balik ka Beranda';
+        }
     }
+}
+
+function buildPageNavigation() {
+    mpiPageOrder.forEach(id => {
+        const section = document.getElementById(id);
+        if (!section || section.querySelector('.mpi-page-nav')) return;
+
+        const nav = document.createElement('div');
+        nav.className = 'mpi-page-nav';
+        nav.innerHTML = `
+            <button type="button" class="secondary" data-nav="back">← Kembali</button>
+            <button type="button" class="primary" data-nav="next">Saterusna →</button>
+        `;
+        section.appendChild(nav);
+    });
+
+    const active = document.querySelector('.content.active');
+    if (active) updatePageNavigation(active.id);
 }
 
 const lessonIds = [
@@ -1189,7 +1180,6 @@ function markDone(id) {
     }
 
     save();
-    alert('Hatur nuhun! Matéri berhasil ditandaan réngsé.');
 }
 
 function updateStats() {
@@ -1913,102 +1903,99 @@ buildNgalagenaTambahan();
 buildAngkaGrid();
 updateStats();
 
-// =====================================
-// MONITORING PENGUNJUNG MPI
-// =====================================
+// Login jeung rekap kunjungan MPI Aksara Sunda
+const MPI_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxKZ7xOqBHaptQ3rMJs_ta3V8D6YIo5c5Ekc8P__Fj_eMOlhLottJUEFa6V76OR4N28/exec';
+const MPI_CODE = 'AKSARA';
+const MPI_TAB = 'DATA_PENGUNJUNG';
+const MPI_USER_KEY = 'mpi_aksara_user';
 
-const VISITOR_API =
-'https://script.google.com/macros/s/AKfycbxKZ7xOqBHaptQ3rMJs_ta3V8D6YIo5c5Ekc8P__Fj_eMOlhLottJUEFa6V76OR4N28/exec';
-
-const DEVICE_KEY = 'mpiVisitorDeviceId';
-const PROFILE_KEY = 'mpiVisitorProfile';
-
-function createDeviceId() {
-    if (crypto.randomUUID) {
-        return crypto.randomUUID();
+function mpiDeviceId(){
+    let id = localStorage.getItem('mpi_device_id');
+    if(!id){
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'mpi-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+        localStorage.setItem('mpi_device_id', id);
     }
-
-    return 'DEV-' + Date.now() + '-' +
-        Math.random().toString(36).substring(2, 12);
+    return id;
 }
 
-function sendVisitorData(profile, deviceId) {
+function mpiSendVisit(user){
+    if(!user || !MPI_SHEET_URL) return;
     const payload = {
-        deviceId: deviceId,
-        nama: profile.nama,
-        kelasAsal: profile.kelasAsal
+        mpi: MPI_CODE,
+        sheet: MPI_TAB,
+        deviceId: mpiDeviceId(),
+        nama: user.nama,
+        asal: user.asal,
+        action: 'visitor'
     };
-
-    fetch(VISITOR_API, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-            'Content-Type': 'text/plain;charset=UTF-8'
-        },
-        body: JSON.stringify(payload)
-    }).catch(error => {
-        console.error('Gagal ngirim data pengunjung:', error);
-    });
+    try {
+        fetch(MPI_SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {'Content-Type':'text/plain;charset=utf-8'},
+            body: JSON.stringify(payload),
+            keepalive: true
+        }).catch(()=>{});
+    } catch(e) {
+        console.warn('Rekap kunjungan teu bisa dikirim.', e);
+    }
 }
 
-function enterMPI(profile, deviceId) {
-    document.getElementById('visitorGate').style.display = 'none';
-    document.querySelector('.app').style.display = 'block';
-
-    sendVisitorData(profile, deviceId);
+function mpiShowUser(user){
+    document.getElementById('loginOverlay').hidden = true;
+    const tools = document.getElementById('mpiUserTools');
+    tools.hidden = false;
+    document.getElementById('mpiUserChip').textContent = user.nama + ' • ' + user.asal;
 }
 
-// Mariksa naha browser geus kadaptar
-(function initVisitorMonitoring() {
+function mpiLogout(){
+    localStorage.removeItem(MPI_USER_KEY);
+    document.getElementById('loginOverlay').hidden = false;
+    document.getElementById('mpiUserTools').hidden = true;
+    document.getElementById('mpiNama').value = '';
+    document.getElementById('mpiAsal').value = '';
+}
 
-    const savedProfile = localStorage.getItem(PROFILE_KEY);
-    const savedDeviceId = localStorage.getItem(DEVICE_KEY);
-
-    if (savedProfile && savedDeviceId) {
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('mpiLoginForm');
+    const saved = localStorage.getItem(MPI_USER_KEY);
+    if(saved){
         try {
-            const profile = JSON.parse(savedProfile);
-            enterMPI(profile, savedDeviceId);
-            return;
-        } catch (error) {
-            console.error('Data pengunjung teu kabaca:', error);
+            const user = JSON.parse(saved);
+            if(user.nama && user.asal){
+                mpiShowUser(user);
+                mpiSendVisit(user);
+            }
+        } catch(e) {
+            localStorage.removeItem(MPI_USER_KEY);
         }
     }
-
-    // Lamun can kadaptar, tampilkeun formulir
-    document.getElementById('visitorGate').style.display = 'flex';
-})();
-
-// Prosés nalika formulir dikirim
-document.getElementById('visitorForm').addEventListener(
-    'submit',
-    function(event) {
-
-        event.preventDefault();
-
-        const nama = document.getElementById('visitorName')
-            .value.trim();
-
-        const kelasAsal = document.getElementById('visitorClass')
-            .value.trim();
-
-        if (!nama || !kelasAsal) {
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const nama = document.getElementById('mpiNama').value.trim();
+        const asal = document.getElementById('mpiAsal').value;
+        const error = document.getElementById('loginError');
+        if(!nama || !['Murid','Guru','Umum'].includes(asal)){
+            error.style.display = 'block';
             return;
         }
+        error.style.display = 'none';
+        const user = {nama, asal};
+        localStorage.setItem(MPI_USER_KEY, JSON.stringify(user));
+        mpiShowUser(user);
+        mpiSendVisit(user);
+    });
+});
 
-        const profile = {
-            nama: nama,
-            kelasAsal: kelasAsal
-        };
+// Nyieun tombol navigasi dina unggal subhalaman.
+buildPageNavigation();
 
-        const deviceId = createDeviceId();
-
-        // Simpen idéntitas browser
-        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-        localStorage.setItem(DEVICE_KEY, deviceId);
-
-        enterMPI(profile, deviceId);
-    }
-);
+// Mulangkeun kaca panungtung nalika browser di-refresh.
+window.addEventListener('DOMContentLoaded', () => {
+    const savedPage = (location.hash || '').replace('#','');
+    const validPage = mpiPageOrder.includes(savedPage) ? savedPage : 'home';
+    openPage(validPage);
+});
 
 </script>
 </body>
